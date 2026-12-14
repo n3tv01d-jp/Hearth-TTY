@@ -1,0 +1,100 @@
+/* HEARTH // TTY: the dashboard's HUD language in cells. Colours come from the active HEARTH palette:
+   $primary = a1 (cyan), $accent = a2 (pink), $secondary = a3 (violet), $border = faint. */
+
+Screen {
+    background: $background;
+    layers: base;
+}
+
+#top {
+    height: 1;
+    background: $surface;
+    padding: 0 0;
+}
+
+#fleet {
+    height: auto;
+    padding: 0 1;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-size-horizontal: 1;
+    scrollbar-color: $primary 70%;
+    scrollbar-color-hover: $primary;
+    scrollbar-color-active: $accent;
+    scrollbar-background: $background;
+    scrollbar-background-hover: $background;
+    scrollbar-background-active: $background;
+}
+
+.card {
+    width: 34;
+    height: 4;
+    margin-right: 1;
+    padding: 0 1;
+    border: tall $border;
+    background: $surface;
+}
+.card:hover { border: tall $secondary; }
+.card.-active { border: tall $primary; background: $primary 8%; }
+.card.-lost { border: tall $error; }
+
+#main {
+    padding: 0 1;
+    scrollbar-size-vertical: 1;
+}
+
+.row {
+    height: 14;
+}
+
+#logbox { width: 1fr; height: 100%; }
+#logbox #log { height: 1fr; }
+#logq {
+    display: none;
+    height: 1;
+    border: none;
+    padding: 0 1;
+    background: $panel;
+    color: $foreground;
+}
+#logq.-open { display: block; }
+#logq:focus { background: $primary 15%; }
+
+Panel, #log {
+    width: 1fr;
+    height: 100%;
+    padding: 0 1;
+    background: $surface;
+    border: round $border;
+    border-title-color: $primary;
+    border-title-style: bold;
+    border-subtitle-color: $text-muted;
+    overflow-y: auto;
+    scrollbar-size-vertical: 1;
+}
+Panel:hover, #log:hover { border: round $primary 60%; }
+#ctr { width: 2fr; }
+#log { background: $surface; }
+
+#kagari {
+    height: 4;
+    padding: 0 1;
+    border-top: hkey $accent 70%;
+    border-bottom: hkey $accent 30%;
+    background: $background;
+}
+#kagari.-warn { border-top: hkey $warning; }
+#kagari.-crit { border-top: hkey $error; background: $error 10%; }
+
+/* narrow terminals: panels stack and the page scrolls */
+Screen.narrow .row { layout: vertical; height: auto; }
+Screen.narrow Panel, Screen.narrow #logbox { height: 12; width: 100%; }
+Screen.narrow #ctr { height: 16; }
+Screen.narrow #fleet .card { width: 26; }
+
+/* reports */
+ReportScreen { background: $background; }
+#report {
+    padding: 1 2;
+    scrollbar-size-vertical: 1;
+}
